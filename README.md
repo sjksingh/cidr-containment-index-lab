@@ -1,6 +1,6 @@
 # cidr-containment-index-lab
 
-Companion lab for the Medium post **"Which CIDR Contains This IP?" I Measured Five Postgres Indexes. The Built-in GiST Was 71× Slower** (Part 2 of a GiST series; link added after publishing).
+Companion lab for the Medium post **["Which CIDR Contains This IP?" I Measured Five Postgres Indexes. The Built-in GiST Was 71× Slower](https://medium.com/@sjksingh/which-cidr-contains-this-ip-i-measured-five-postgres-indexes-the-built-in-gist-was-71-slower-fe1898e61ef8)** (Part 2 of a GiST series; [Part 1](https://medium.com/@sjksingh/our-nightly-gist-index-step-took-3-5-hours-heres-what-each-fix-actually-buys-3b4195be3b6a)).
 
 It races five indexes on the same CIDR-shaped rows and the same question, "which blocks contain this IP?":
 `ip4r` GiST (rows in address order, and shuffled), `int8range` GiST, `inet` GiST, `inet` SP-GiST, and a B-tree on (start, end) that is only correct because a `CHECK` enforces aligned CIDR blocks of /20 or smaller.
