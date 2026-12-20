@@ -1,0 +1,129 @@
+Pager usage is off.
+Timing is off.
+DROP TABLE
+SELECT 1000
+ALTER TABLE
+UPDATE 1000
+ANALYZE
+ANALYZE
+ANALYZE
+== shape inet
+== plans
+                                    QUERY PLAN                                     
+-----------------------------------------------------------------------------------
+ Aggregate (actual rows=1.00 loops=1)
+   Buffers: shared hit=8038
+   ->  Nested Loop (actual rows=3889.00 loops=1)
+         Buffers: shared hit=8038
+         ->  Seq Scan on p (actual rows=1000.00 loops=1)
+               Buffers: shared hit=15
+         ->  Index Only Scan using ti_spgist on ti t (actual rows=3.89 loops=1000)
+               Index Cond: (cidr >>= p.ipi)
+               Heap Fetches: 0
+               Index Searches: 1000
+               Buffers: shared hit=8023
+ Planning:
+   Buffers: shared hit=59
+ Planning Time: 0.276 ms
+ Execution Time: 36.078 ms
+(15 rows)
+
+                                   QUERY PLAN                                   
+--------------------------------------------------------------------------------
+ Aggregate (actual rows=1.00 loops=1)
+   Buffers: shared hit=24
+   ->  Nested Loop (actual rows=1.00 loops=1)
+         Buffers: shared hit=24
+         ->  Seq Scan on p (actual rows=1.00 loops=1)
+               Filter: (txt = '63.67.173.98'::text)
+               Rows Removed by Filter: 999
+               Buffers: shared hit=15
+         ->  Index Only Scan using ti_spgist on ti t (actual rows=1.00 loops=1)
+               Index Cond: (cidr >>= p.ipi)
+               Heap Fetches: 0
+               Index Searches: 1
+               Buffers: shared hit=9
+ Planning:
+   Buffers: shared hit=8
+ Planning Time: 0.238 ms
+ Execution Time: 0.124 ms
+(17 rows)
+
+== results (row counts and fingerprint must match across shapes)
+ count 
+-------
+  3889
+(1 row)
+
+ count 
+-------
+     1
+(1 row)
+
+           fingerprint            
+----------------------------------
+ 84c8be52a4acb90c9cd9e1fa7d2d5459
+(1 row)
+
+== timings: 1 warm-up + 5 timed each
+Timing is on.
+ count 
+-------
+  3889
+(1 row)
+
+Time: 13.915 ms
+ count 
+-------
+  3889
+(1 row)
+
+Time: 13.852 ms
+ count 
+-------
+  3889
+(1 row)
+
+Time: 13.570 ms
+ count 
+-------
+  3889
+(1 row)
+
+Time: 13.680 ms
+ count 
+-------
+  3889
+(1 row)
+
+Time: 13.613 ms
+ count 
+-------
+     1
+(1 row)
+
+Time: 0.509 ms
+ count 
+-------
+     1
+(1 row)
+
+Time: 0.405 ms
+ count 
+-------
+     1
+(1 row)
+
+Time: 0.373 ms
+ count 
+-------
+     1
+(1 row)
+
+Time: 0.462 ms
+ count 
+-------
+     1
+(1 row)
+
+Time: 0.381 ms

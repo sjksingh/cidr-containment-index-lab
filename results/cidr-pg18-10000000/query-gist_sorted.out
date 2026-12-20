@@ -1,0 +1,131 @@
+Pager usage is off.
+Timing is off.
+DROP TABLE
+SELECT 1000
+ALTER TABLE
+UPDATE 1000
+ANALYZE
+ANALYZE
+ANALYZE
+== shape gist
+== plans
+                               QUERY PLAN                                
+-------------------------------------------------------------------------
+ Aggregate (actual rows=1.00 loops=1)
+   Buffers: shared hit=4063 read=698
+   ->  Nested Loop (actual rows=17160.00 loops=1)
+         Buffers: shared hit=4063 read=698
+         ->  Seq Scan on p (actual rows=1000.00 loops=1)
+               Buffers: shared hit=15
+         ->  Index Scan using t_gist on t (actual rows=17.16 loops=1000)
+               Index Cond: (iprange(cidr) && iprange(p.ip))
+               Index Searches: 1000
+               Buffers: shared hit=4048 read=698
+ Planning:
+   Buffers: shared hit=70
+ Planning Time: 0.282 ms
+ Execution Time: 163.393 ms
+(14 rows)
+
+                                QUERY PLAN                                
+--------------------------------------------------------------------------
+ Aggregate (actual rows=1.00 loops=1)
+   Buffers: shared hit=20
+   ->  Nested Loop (actual rows=2.00 loops=1)
+         Buffers: shared hit=20
+         ->  Seq Scan on p (actual rows=1.00 loops=1)
+               Filter: (txt = '63.67.173.98'::text)
+               Rows Removed by Filter: 999
+               Buffers: shared hit=15
+         ->  Bitmap Heap Scan on t (actual rows=2.00 loops=1)
+               Recheck Cond: (iprange(cidr) && iprange(p.ip))
+               Heap Blocks: exact=1
+               Buffers: shared hit=5
+               ->  Bitmap Index Scan on t_gist (actual rows=2.00 loops=1)
+                     Index Cond: (iprange(cidr) && iprange(p.ip))
+                     Index Searches: 1
+                     Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=8
+ Planning Time: 0.145 ms
+ Execution Time: 0.155 ms
+(20 rows)
+
+== results (row counts and fingerprint must match across shapes)
+ count 
+-------
+ 17160
+(1 row)
+
+ count 
+-------
+     2
+(1 row)
+
+           fingerprint            
+----------------------------------
+ cc9daebb58f008488f0e3c20a72a133d
+(1 row)
+
+== timings: 1 warm-up + 5 timed each
+Timing is on.
+ count 
+-------
+ 17160
+(1 row)
+
+Time: 70.738 ms
+ count 
+-------
+ 17160
+(1 row)
+
+Time: 70.876 ms
+ count 
+-------
+ 17160
+(1 row)
+
+Time: 74.659 ms
+ count 
+-------
+ 17160
+(1 row)
+
+Time: 72.481 ms
+ count 
+-------
+ 17160
+(1 row)
+
+Time: 72.342 ms
+ count 
+-------
+     2
+(1 row)
+
+Time: 0.499 ms
+ count 
+-------
+     2
+(1 row)
+
+Time: 0.359 ms
+ count 
+-------
+     2
+(1 row)
+
+Time: 0.352 ms
+ count 
+-------
+     2
+(1 row)
+
+Time: 0.336 ms
+ count 
+-------
+     2
+(1 row)
+
+Time: 0.339 ms

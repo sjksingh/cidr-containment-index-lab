@@ -1,0 +1,129 @@
+Pager usage is off.
+Timing is off.
+DROP TABLE
+SELECT 1000
+ALTER TABLE
+UPDATE 1000
+ANALYZE
+ANALYZE
+ANALYZE
+== shape inet
+== plans
+                                    QUERY PLAN                                    
+----------------------------------------------------------------------------------
+ Aggregate (actual rows=1.00 loops=1)
+   Buffers: shared hit=558205
+   ->  Nested Loop (actual rows=17160.00 loops=1)
+         Buffers: shared hit=558205
+         ->  Seq Scan on p (actual rows=1000.00 loops=1)
+               Buffers: shared hit=15
+         ->  Index Only Scan using ti_gist on ti t (actual rows=17.16 loops=1000)
+               Index Cond: (cidr >>= p.ipi)
+               Heap Fetches: 0
+               Index Searches: 1000
+               Buffers: shared hit=558190
+ Planning:
+   Buffers: shared hit=60
+ Planning Time: 0.342 ms
+ Execution Time: 5165.044 ms
+(15 rows)
+
+                                  QUERY PLAN                                  
+------------------------------------------------------------------------------
+ Aggregate (actual rows=1.00 loops=1)
+   Buffers: shared hit=524
+   ->  Nested Loop (actual rows=2.00 loops=1)
+         Buffers: shared hit=524
+         ->  Seq Scan on p (actual rows=1.00 loops=1)
+               Filter: (txt = '63.67.173.98'::text)
+               Rows Removed by Filter: 999
+               Buffers: shared hit=15
+         ->  Index Only Scan using ti_gist on ti t (actual rows=2.00 loops=1)
+               Index Cond: (cidr >>= p.ipi)
+               Heap Fetches: 0
+               Index Searches: 1
+               Buffers: shared hit=509
+ Planning:
+   Buffers: shared hit=8
+ Planning Time: 0.285 ms
+ Execution Time: 4.568 ms
+(17 rows)
+
+== results (row counts and fingerprint must match across shapes)
+ count 
+-------
+ 17160
+(1 row)
+
+ count 
+-------
+     2
+(1 row)
+
+           fingerprint            
+----------------------------------
+ cc9daebb58f008488f0e3c20a72a133d
+(1 row)
+
+== timings: 1 warm-up + 5 timed each
+Timing is on.
+ count 
+-------
+ 17160
+(1 row)
+
+Time: 5130.425 ms (00:05.130)
+ count 
+-------
+ 17160
+(1 row)
+
+Time: 5090.925 ms (00:05.091)
+ count 
+-------
+ 17160
+(1 row)
+
+Time: 5128.987 ms (00:05.129)
+ count 
+-------
+ 17160
+(1 row)
+
+Time: 5087.753 ms (00:05.088)
+ count 
+-------
+ 17160
+(1 row)
+
+Time: 5113.707 ms (00:05.114)
+ count 
+-------
+     2
+(1 row)
+
+Time: 5.263 ms
+ count 
+-------
+     2
+(1 row)
+
+Time: 4.834 ms
+ count 
+-------
+     2
+(1 row)
+
+Time: 4.640 ms
+ count 
+-------
+     2
+(1 row)
+
+Time: 4.713 ms
+ count 
+-------
+     2
+(1 row)
+
+Time: 4.692 ms

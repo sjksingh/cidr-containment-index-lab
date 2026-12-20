@@ -1,0 +1,131 @@
+Pager usage is off.
+Timing is off.
+DROP TABLE
+SELECT 1000
+ALTER TABLE
+UPDATE 1000
+ANALYZE
+ANALYZE
+ANALYZE
+== shape btree
+== plans
+                                                                       QUERY PLAN                                                                       
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate (actual rows=1.00 loops=1)
+   Buffers: shared hit=2615 read=955
+   ->  Nested Loop (actual rows=3889.00 loops=1)
+         Buffers: shared hit=2615 read=955
+         ->  Seq Scan on p (actual rows=1000.00 loops=1)
+               Buffers: shared hit=15
+         ->  Index Scan using t_bt on t (actual rows=3.89 loops=1000)
+               Index Cond: (((lower(cidr))::bigint >= ((p.ipn >> 12) << 12)) AND ((lower(cidr))::bigint <= p.ipn) AND ((upper(cidr))::bigint >= p.ipn))
+               Index Searches: 1000
+               Buffers: shared hit=2600 read=955
+ Planning:
+   Buffers: shared hit=26
+ Planning Time: 0.136 ms
+ Execution Time: 132.436 ms
+(14 rows)
+
+                                                                          QUERY PLAN                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate (actual rows=1.00 loops=1)
+   Buffers: shared hit=19
+   ->  Nested Loop (actual rows=1.00 loops=1)
+         Buffers: shared hit=19
+         ->  Seq Scan on p (actual rows=1.00 loops=1)
+               Filter: (txt = '63.67.173.98'::text)
+               Rows Removed by Filter: 999
+               Buffers: shared hit=15
+         ->  Bitmap Heap Scan on t (actual rows=1.00 loops=1)
+               Recheck Cond: (((lower(cidr))::bigint >= ((p.ipn >> 12) << 12)) AND ((lower(cidr))::bigint <= p.ipn) AND ((upper(cidr))::bigint >= p.ipn))
+               Heap Blocks: exact=1
+               Buffers: shared hit=4
+               ->  Bitmap Index Scan on t_bt (actual rows=1.00 loops=1)
+                     Index Cond: (((lower(cidr))::bigint >= ((p.ipn >> 12) << 12)) AND ((lower(cidr))::bigint <= p.ipn) AND ((upper(cidr))::bigint >= p.ipn))
+                     Index Searches: 1
+                     Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=8
+ Planning Time: 0.189 ms
+ Execution Time: 0.210 ms
+(20 rows)
+
+== results (row counts and fingerprint must match across shapes)
+ count 
+-------
+  3889
+(1 row)
+
+ count 
+-------
+     1
+(1 row)
+
+           fingerprint            
+----------------------------------
+ 84c8be52a4acb90c9cd9e1fa7d2d5459
+(1 row)
+
+== timings: 1 warm-up + 5 timed each
+Timing is on.
+ count 
+-------
+  3889
+(1 row)
+
+Time: 49.264 ms
+ count 
+-------
+  3889
+(1 row)
+
+Time: 49.661 ms
+ count 
+-------
+  3889
+(1 row)
+
+Time: 49.906 ms
+ count 
+-------
+  3889
+(1 row)
+
+Time: 49.956 ms
+ count 
+-------
+  3889
+(1 row)
+
+Time: 49.908 ms
+ count 
+-------
+     1
+(1 row)
+
+Time: 0.555 ms
+ count 
+-------
+     1
+(1 row)
+
+Time: 0.399 ms
+ count 
+-------
+     1
+(1 row)
+
+Time: 0.319 ms
+ count 
+-------
+     1
+(1 row)
+
+Time: 0.320 ms
+ count 
+-------
+     1
+(1 row)
+
+Time: 0.296 ms

@@ -1,0 +1,17 @@
+Timing is on.
+COPY 2000000
+Time: 3809.475 ms (00:03.809)
+VACUUM
+Time: 753.340 ms
+CHECKPOINT
+Time: 184.948 ms
+CREATE INDEX
+Time: 22190.425 ms (00:22.190)
+CHECKPOINT
+Time: 178.982 ms
+  rows   | table_bytes | index_bytes 
+---------+-------------+-------------
+ 2000000 |   169345024 |    72048640
+(1 row)
+
+Time: 56.572 ms

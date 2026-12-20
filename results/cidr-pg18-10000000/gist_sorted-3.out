@@ -1,0 +1,17 @@
+Timing is on.
+COPY 10000000
+Time: 19239.645 ms (00:19.240)
+VACUUM
+Time: 3088.542 ms (00:03.089)
+CHECKPOINT
+Time: 2362.877 ms (00:02.363)
+CREATE INDEX
+Time: 179178.518 ms (02:59.179)
+CHECKPOINT
+Time: 2045.524 ms (00:02.046)
+   rows   | table_bytes | index_bytes 
+----------+-------------+-------------
+ 10000000 |   844627968 |   629161984
+(1 row)
+
+Time: 364.456 ms

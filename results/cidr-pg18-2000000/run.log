@@ -1,0 +1,21 @@
+2026-12-20T23:13:51Z start container postgres:18-bookworm, rows=2000000
+2026-12-20T23:13:58Z generate 2000000 rows
+2026-12-20T23:14:53Z gist_sorted-1 Time: 26691.422 ms (00:26.691)
+2026-12-20T23:15:20Z gist_shuffled-1 Time: 22190.425 ms (00:22.190)
+2026-12-20T23:15:31Z range-1 Time: 5283.688 ms (00:05.284)
+2026-12-20T23:15:48Z inet_gist-1 Time: 12506.383 ms (00:12.506)
+2026-12-20T23:15:55Z inet_spgist-1 Time: 2786.417 ms (00:02.786)
+2026-12-20T23:16:01Z btree-1 Time: 864.938 ms
+2026-12-20T23:16:33Z gist_sorted-2 Time: 26060.014 ms (00:26.060)
+2026-12-20T23:17:00Z gist_shuffled-2 Time: 22097.236 ms (00:22.097)
+2026-12-20T23:17:10Z range-2 Time: 5416.984 ms (00:05.417)
+2026-12-20T23:17:28Z inet_gist-2 Time: 12497.460 ms (00:12.497)
+2026-12-20T23:17:35Z inet_spgist-2 Time: 2868.353 ms (00:02.868)
+2026-12-20T23:17:41Z btree-2 Time: 819.635 ms
+2026-12-20T23:18:13Z gist_sorted-3 Time: 25892.566 ms (00:25.893)
+2026-12-20T23:18:41Z gist_shuffled-3 Time: 22019.853 ms (00:22.020)
+2026-12-20T23:18:52Z range-3 Time: 5321.596 ms (00:05.322)
+2026-12-20T23:19:10Z inet_gist-3 Time: 12299.873 ms (00:12.300)
+2026-12-20T23:19:42Z inet_spgist-3 Time: 3105.889 ms (00:03.106)
+2026-12-20T23:19:49Z btree-3 Time: 905.700 ms
+2026-12-20T23:19:50Z done
